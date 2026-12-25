@@ -35,7 +35,7 @@
     "dev": "vite --mode live",
     "dev:replay": "vite --mode replay",
     "build": "tsc --noEmit && vite build --mode replay",
-    "preview": "vite preview",
+    "preview": "vite preview --base /construction-safety-web/",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
