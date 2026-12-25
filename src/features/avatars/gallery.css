@@ -1,0 +1,26 @@
+.gallery {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.gallery table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.gallery th,
+.gallery td {
+  padding: 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.gallery tbody th {
+  text-align: left;
+}
+
+.gallery td svg {
+  margin: 0 auto;
+}

@@ -1,0 +1,321 @@
+/* The colours of each animal. They are illustrations, so dark mode does not change them. */
+.avatar {
+  display: block;
+  /* The body is drawn taller than the picture: it is cut at the bottom, like a portrait. */
+  overflow: hidden;
+  color: var(--text);
+}
+
+.avatar[data-species='beaver'] {
+  --fur: #8d5b34;
+  --belly: #dcb98f;
+  --dark: #4d3220;
+  --lid: var(--fur);
+}
+
+.avatar[data-species='armadillo'] {
+  --fur: #c7a6a1;
+  --belly: #e8d3cd;
+  --dark: #6e5f68;
+  --lid: var(--fur);
+}
+
+.avatar[data-species='tanuki'] {
+  --fur: #9c8369;
+  --belly: #eadfca;
+  --dark: #4a3d33;
+  --lid: var(--dark);
+}
+
+.avatar .fur,
+.avatar .hand {
+  fill: var(--fur);
+}
+.avatar .belly {
+  fill: var(--belly);
+}
+.avatar .dark {
+  fill: var(--dark);
+}
+.avatar .ear-inner {
+  fill: #e6a9a6;
+}
+.avatar .nose {
+  fill: #2a1f1a;
+}
+.avatar .tooth {
+  fill: #fff;
+  stroke: #5b4636;
+  stroke-width: 0.8;
+}
+.avatar .leaf {
+  fill: #5fa052;
+}
+.avatar .leaf-vein {
+  fill: none;
+  stroke: #3d7a33;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.avatar .stripe,
+.avatar .line {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.avatar .line {
+  stroke: var(--fur);
+  stroke-width: 1.8;
+}
+.avatar .band,
+.avatar .band-light {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.avatar .band-light {
+  stroke: var(--belly);
+  opacity: 0.8;
+}
+.avatar .tail {
+  fill: none;
+  stroke: var(--fur);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.avatar .arm {
+  fill: none;
+  stroke: var(--fur);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+/* The face. */
+.avatar .eye {
+  fill: #fff;
+  stroke: #2a2a2a;
+  stroke-width: 1.2;
+}
+.avatar .pupil {
+  fill: #1c1c1c;
+}
+.avatar .glint {
+  fill: #fff;
+}
+.avatar .lid {
+  fill: var(--lid);
+}
+.avatar .lid-line {
+  stroke: #2a2a2a;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.avatar .brow {
+  fill: none;
+  stroke: #2a2a2a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.avatar .mouth {
+  fill: none;
+  stroke: #2a2a2a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.avatar .mouth-fill {
+  fill: #2a2a2a;
+}
+.avatar .mouth-open {
+  fill: #7a2a2a;
+  stroke: #2a2a2a;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.avatar .cheek {
+  fill: #ff8fa0;
+  opacity: 0.55;
+}
+
+/* Props. */
+.avatar .dot {
+  fill: currentColor;
+}
+.avatar .sparkle {
+  fill: #ffcf33;
+  stroke: #d99a00;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.avatar .prop-mark {
+  font-size: 30px;
+  font-weight: 700;
+  fill: currentColor;
+}
+.avatar .paper {
+  fill: #f6f1e4;
+  stroke: #8a6d3b;
+  stroke-width: 1.6;
+}
+.avatar .clip {
+  fill: #8a6d3b;
+}
+.avatar .check {
+  fill: none;
+  stroke: #2f9e44;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10;
+}
+.avatar .rule {
+  fill: none;
+  stroke: #9a9484;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.avatar .sweat {
+  fill: #6ec1ff;
+  stroke: #2f86c8;
+  stroke-width: 1;
+}
+
+/* Static poses that are part of the mood, not an animation. */
+.avatar .head {
+  transform-box: view-box;
+  transform-origin: 60px 88px;
+}
+.avatar[data-mood='curious'] .head {
+  transform: rotate(-8deg);
+}
+
+/*
+ * Motion. Every animation lives inside this block, so that a person who asked their system for
+ * less motion sees still pictures (a test checks that nothing animated is written outside it).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .avatar .figure,
+  .avatar .arm,
+  .avatar .sparkle,
+  .avatar .sweat {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .avatar[data-mood='idle'] .figure {
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+  .avatar[data-mood='happy'] .figure {
+    animation: bounce 0.9s ease-in-out infinite;
+  }
+  .avatar[data-mood='tired'] .figure {
+    animation: droop 3.6s ease-in-out infinite;
+  }
+  .avatar[data-mood='shrugging'] .arm {
+    animation: shrug 1.8s ease-in-out infinite;
+  }
+  .avatar[data-mood='curious'] .head {
+    animation: wiggle 2.2s ease-in-out infinite;
+  }
+  .avatar[data-mood='thinking'] .dot {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .avatar[data-mood='thinking'] .dot-2 {
+    animation-delay: 0.25s;
+  }
+  .avatar[data-mood='thinking'] .dot-3 {
+    animation-delay: 0.5s;
+  }
+  .avatar[data-mood='happy'] .sparkle {
+    transform-origin: 50% 50%;
+    animation: twinkle 1.2s ease-in-out infinite;
+  }
+  .avatar[data-mood='happy'] .sparkle-2 {
+    animation-delay: 0.5s;
+  }
+  .avatar[data-mood='tired'] .sweat {
+    transform-origin: 50% 0;
+    animation: fall 2.4s ease-in infinite;
+  }
+  .avatar[data-mood='clipboard'] .check {
+    animation: tick 3s ease-in-out infinite;
+  }
+  .avatar[data-mood='clipboard'] .check-2 {
+    animation-delay: 0.4s;
+  }
+  .avatar[data-mood='clipboard'] .check-3 {
+    animation-delay: 0.8s;
+  }
+
+  @keyframes breathe {
+    50% {
+      transform: scaleY(1.025);
+    }
+  }
+  @keyframes bounce {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes droop {
+    50% {
+      transform: translateY(2.5px);
+    }
+  }
+  @keyframes shrug {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-8deg);
+    }
+    50% {
+      transform: rotate(-2deg);
+    }
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes fall {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes tick {
+    0% {
+      stroke-dashoffset: 10;
+    }
+    30%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+}

@@ -252,3 +252,24 @@ test('the live mode has no replay banner', () => {
 
   expect(screen.queryByText(/Replay demo/)).not.toBeInTheDocument()
 })
+
+test('the animal and its mood follow the language and the replies', async () => {
+  const user = userEvent.setup()
+  const { source } = answering(reply())
+  const { container } = render(<ChatScreen source={source} />)
+  const avatar = () => container.querySelector('svg.avatar')
+
+  expect(avatar()).toHaveAttribute('data-species', 'beaver')
+  expect(avatar()).toHaveAttribute('data-mood', 'idle')
+
+  await user.type(box(), 'question{Enter}')
+  await screen.findByText(/must be 42 inches high/)
+  expect(avatar()).toHaveAttribute('data-mood', 'happy')
+
+  await user.click(screen.getByRole('button', { name: 'Español' }))
+  expect(avatar()).toHaveAttribute('data-species', 'armadillo')
+  expect(avatar()).toHaveAttribute('data-mood', 'idle')
+
+  await user.click(screen.getByRole('button', { name: '日本語' }))
+  expect(avatar()).toHaveAttribute('data-species', 'tanuki')
+})

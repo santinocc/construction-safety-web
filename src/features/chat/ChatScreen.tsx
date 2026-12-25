@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import type { Recording } from '../../shared/api/replay'
 import type { AnswerSource } from '../../shared/api/types'
+import { Avatar, speciesOf } from '../avatars/Avatar'
 import { Composer } from './Composer'
 import { LanguageSwitch } from './LanguageSwitch'
 import { MessageList } from './MessageList'
@@ -30,17 +31,21 @@ export function ChatScreen({ source, recordings }: Props) {
   return (
     <div className="chat">
       <header className="chat-header">
-        <h1>{text.title}</h1>
+        <div className="chat-top">
+          <Avatar species={speciesOf(state.language)} mood={mood} />
+          <div>
+            <h1>{text.title}</h1>
+            <p className="mood">
+              {text.moodLabel}: {text.mood[mood]}
+            </p>
+          </div>
+        </div>
         <LanguageSwitch
           label={text.languageLabel}
           language={state.language}
           onChange={changeLanguage}
         />
         <p className="rules-note">{text.rulesNote}</p>
-        {/* The avatars of Stage 3 replace this line; the mood is derived already. */}
-        <p className="mood" aria-hidden="true">
-          {text.moodLabel}: {text.mood[mood]}
-        </p>
         {recordings && <p className="banner">{text.replayBanner}</p>}
       </header>
 
