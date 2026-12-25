@@ -144,7 +144,7 @@ const ja: Strings = {
   languageLabel: '言語',
   conversationLabel: '会話',
   questionLabel: '質問',
-  placeholder: '例：手すりの高さはどのくらい必要ですか？',
+  placeholder: '例：高さ二メートル以上の作業床の端には何が必要ですか？',
   send: '送信',
   thinking: 'アシスタントが考えています…',
   empty: '建設現場の安全に関する規則について質問してください。',

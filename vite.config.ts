@@ -8,7 +8,8 @@ export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/construction-safety-web/' : '/',
   plugins: [react()],
   server: {
-    proxy: { '/api': 'http://127.0.0.1:8000' },
+    // `csrag serve` listens on 8000 unless told otherwise; API_URL points elsewhere if that port is taken.
+    proxy: { '/api': process.env.API_URL ?? 'http://127.0.0.1:8000' },
   },
   test: {
     environment: 'jsdom',
