@@ -14,16 +14,19 @@ export function Props({ mood }: { mood: Mood }) {
     case 'happy':
       return (
         <g className="prop">
-          <path
-            className="sparkle sparkle-1"
-            transform="translate(18 30)"
-            d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z"
-          />
-          <path
-            className="sparkle sparkle-2"
-            transform="translate(102 24) scale(0.8)"
-            d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z"
-          />
+          {/* The position is on a wrapper: a CSS animation would replace a transform on the star. */}
+          <g transform="translate(18 30)">
+            <path
+              className="sparkle sparkle-1"
+              d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z"
+            />
+          </g>
+          <g transform="translate(102 24) scale(0.8)">
+            <path
+              className="sparkle sparkle-2"
+              d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z"
+            />
+          </g>
         </g>
       )
     case 'curious':

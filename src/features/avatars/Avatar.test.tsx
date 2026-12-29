@@ -65,3 +65,14 @@ test('nothing moves outside the block for people who accept motion', () => {
   const still = css.slice(0, css.indexOf(marker))
   expect(still).not.toMatch(/animation|@keyframes/)
 })
+
+test('animated parts carry no transform of their own, which a CSS animation would replace', () => {
+  const { container } = render(<Avatar species="beaver" mood="happy" />)
+
+  const sparkles = container.querySelectorAll('.sparkle')
+  expect(sparkles).toHaveLength(2)
+  for (const sparkle of sparkles) {
+    expect(sparkle).not.toHaveAttribute('transform')
+    expect(sparkle.parentElement).toHaveAttribute('transform')
+  }
+})
