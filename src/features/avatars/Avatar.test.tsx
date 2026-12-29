@@ -23,6 +23,8 @@ test.each(SPECIES.flatMap((species) => MOODS.map((mood) => [species, mood] as co
     // A face and a body were drawn.
     expect(svg?.querySelectorAll('.face .eye')).toHaveLength(2)
     expect(svg?.querySelector('ellipse.fur')).not.toBeNull()
+    // Every animal wears a hard hat, drawn inside the head so it moves with it.
+    expect(svg?.querySelector('.head .hat-group .hat')).not.toBeNull()
   },
 )
 

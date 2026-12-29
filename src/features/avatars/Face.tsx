@@ -88,7 +88,7 @@ export function Face({ mood }: { mood: Mood }) {
         <>
           <Eye x={LEFT} radius={8} look={[2.5, -2]} pupil={4} />
           <Eye x={RIGHT} radius={6.5} look={[2, -2]} pupil={3.3} />
-          <path className="brow" d="M38 44 Q46 38 54 43" />
+          <path className="brow" d="M38 48 Q46 42 54 47" />
         </>
       )}
       {mood === 'clipboard' && (

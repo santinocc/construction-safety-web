@@ -110,9 +110,6 @@ export function SpeciesHead({ species }: P) {
           <ellipse className="dark" cx="74" cy="59" rx="12" ry="8.5" transform="rotate(22 74 59)" />
           <ellipse className="belly" cx="60" cy="77" rx="15" ry="10" />
           <ellipse className="nose" cx="60" cy="70" rx="4.5" ry="3.2" />
-          {/* The leaf a tanuki puts on its head to do magic. */}
-          <path className="leaf" d="M47 33 Q60 17 75 30 Q62 41 47 33 Z" />
-          <path className="leaf-vein" d="M52 32 Q62 27 71 30" />
         </>
       )
   }
@@ -126,5 +123,24 @@ export function SpeciesFront({ species }: P) {
       <rect className="tooth" x="55" y="77" width="4.6" height="7" rx="1.2" />
       <rect className="tooth" x="60.4" y="77" width="4.6" height="7" rx="1.2" />
     </>
+  )
+}
+
+// A hard hat, drawn on top of the head and the face so it tilts and moves with the head. The
+// brim sits just above the eyes. The tanuki keeps its magic leaf, now resting on the hat.
+export function Hat({ species }: P) {
+  return (
+    <g className="hat-group">
+      {species === 'tanuki' && (
+        <g transform="translate(62 12) rotate(-12) scale(0.75) translate(-61 -29)">
+          <path className="leaf" d="M47 33 Q60 17 75 30 Q62 41 47 33 Z" />
+          <path className="leaf-vein" d="M52 32 Q62 27 71 30" />
+        </g>
+      )}
+      <path className="hat" d="M37 45 Q37 15 60 15 Q83 15 83 45 Z" />
+      <path className="hat-ridge" d="M60 15 L60 45 M49 18 Q47 30 46 45 M71 18 Q73 30 74 45" />
+      <path className="hat-shine" d="M43 33 Q44 24 51 20" />
+      <path className="hat" d="M29 44 Q60 39 91 44 Q92 50 88 50 Q60 46 32 50 Q28 50 29 44 Z" />
+    </g>
   )
 }

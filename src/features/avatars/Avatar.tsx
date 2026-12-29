@@ -2,7 +2,7 @@ import type { Language } from '../../shared/api/types'
 import type { Mood } from '../chat/mood'
 import { Face } from './Face'
 import { Props } from './Props'
-import { SpeciesBack, SpeciesFront, SpeciesHead, SpeciesTorso } from './species'
+import { Hat, SpeciesBack, SpeciesFront, SpeciesHead, SpeciesTorso } from './species'
 import type { Species } from './species'
 import './avatar.css'
 
@@ -53,6 +53,7 @@ export function Avatar({ species, mood, size = 96 }: AvatarProps) {
         <g className="head">
           <SpeciesHead species={species} />
           <Face mood={mood} />
+          <Hat species={species} />
           <SpeciesFront species={species} />
         </g>
       </g>
