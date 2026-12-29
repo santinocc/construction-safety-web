@@ -75,6 +75,7 @@
 }
 
 .messages {
+  position: relative; /* the newest message is placed by its offset in this box */
   flex: 1;
   overflow-y: auto;
   padding: 1rem;
@@ -191,7 +192,7 @@
 }
 
 .suggestions {
-  padding: 0 1rem 0.5rem;
+  margin-top: 1rem;
 }
 
 .suggestions p {

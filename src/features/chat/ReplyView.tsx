@@ -14,7 +14,7 @@ export function ReplyView({ reply, text }: Props) {
   const label = text.outcomeLabel[reply.outcome]
   const citations = displayCitations(reply.citations)
   // The server's rate-limit message is English; the chat says it in the chosen language.
-  const body = reply.outcome === 'rate_limited' ? text.rateLimited(reply.retry_after_s) : reply.text
+  const body = bodyOf(reply, text)
 
   return (
     <div className="reply" data-outcome={reply.outcome}>
@@ -56,4 +56,14 @@ export function ReplyView({ reply, text }: Props) {
       )}
     </div>
   )
+}
+
+// The text to show above the details. The API's text for a checklist is its title followed by
+// the same items that come in `checklist`, so only the title is kept (the list is shown once).
+function bodyOf(reply: AskResponse, text: Strings): string {
+  if (reply.outcome === 'rate_limited') return text.rateLimited(reply.retry_after_s)
+  if (reply.outcome === 'checklist' && reply.checklist.length > 0) {
+    return reply.text.split('\n')[0] ?? reply.text
+  }
+  return reply.text
 }

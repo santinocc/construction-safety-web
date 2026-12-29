@@ -273,3 +273,21 @@ test('the animal and its mood follow the language and the replies', async () => 
   await user.click(screen.getByRole('button', { name: '日本語' }))
   expect(avatar()).toHaveAttribute('data-species', 'tanuki')
 })
+
+test('a checklist reply shows its list once: only the title comes from the text', async () => {
+  const user = userEvent.setup()
+  const { source } = answering(
+    reply({
+      outcome: 'checklist',
+      text: 'Ladder Checklist\n- Extend the rails (1926.1053(b)(1))',
+      citations: [],
+      checklist: [{ text: 'Extend the rails', citation: '1926.1053(b)(1)' }],
+    }),
+  )
+  render(<ChatScreen source={source} />)
+
+  await user.type(box(), 'checklist{Enter}')
+
+  expect(await screen.findByText('Ladder Checklist')).toBeInTheDocument()
+  expect(screen.getAllByText(/Extend the rails/)).toHaveLength(1)
+})

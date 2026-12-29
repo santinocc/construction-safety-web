@@ -1,0 +1,345 @@
+[
+  {
+    "language": "en",
+    "question": "How high must the top rail of a guardrail be?",
+    "source": "live",
+    "response": {
+      "outcome": "answered",
+      "language": "en",
+      "text": "The top rail (or equivalent guardrail member) must be 42 inches (1.1 m) plus or minus 3 inches (8 cm) above the walking/working level, i.e., between 38 and 45 inches. When conditions warrant, it may be higher if the system meets all other criteria.",
+      "citations": ["1926.502(b)(1)"],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "How high must the top rail of a guardrail be?"
+        },
+        {
+          "role": "assistant",
+          "content": "The top rail (or equivalent guardrail member) must be 42 inches (1.1 m) plus or minus 3 inches (8 cm) above the walking/working level, i.e., between 38 and 45 inches. When conditions warrant, it may be higher if the system meets all other criteria.\n(Sources: 1926.502(b)(1))"
+        }
+      ]
+    }
+  },
+  {
+    "language": "en",
+    "question": "What is the best pizza topping?",
+    "source": "live",
+    "response": {
+      "outcome": "not_covered",
+      "language": "en",
+      "text": "I’m sorry, but I can only answer questions about US construction safety rules.",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "What is the best pizza topping?"
+        },
+        {
+          "role": "assistant",
+          "content": "I’m sorry, but I can only answer questions about US construction safety rules."
+        }
+      ]
+    }
+  },
+  {
+    "language": "es",
+    "question": "¿Qué altura debe tener el pasamanos superior de una baranda?",
+    "source": "live",
+    "response": {
+      "outcome": "answered",
+      "language": "es",
+      "text": "El pasamanos superior de una baranda debe estar a una altura de 42 pulgadas más o menos 3 pulgadas, es decir entre 39 pulgadas y 45 pulgadas (aprox. 0,99 m a 1,14 m) sobre el nivel de trabajo. En plataformas de andamios fabricados o puestos en servicio después del 1 de enero 2000, la altura requerida es entre 38 pulgadas y 45 pulgadas (0,97 m a 1,2 m).",
+      "citations": ["1926.502(b)(1)", "1926.451(g)(4) (part 1)"],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": []
+    }
+  },
+  {
+    "language": "es",
+    "question": "¿Cuál es la mejor pizza?",
+    "source": "live",
+    "response": {
+      "outcome": "not_covered",
+      "language": "es",
+      "text": "El texto que tengo (OSHA 29 CFR parte 1926, subpartes L, M, P y X) no parece cubrir esta pregunta.",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": []
+    }
+  },
+  {
+    "language": "ja",
+    "question": "高さ二メートル以上の作業床の端には何が必要ですか？",
+    "source": "live",
+    "response": {
+      "outcome": "answered",
+      "language": "ja",
+      "text": "高さが二メートル以上の作業床の端や開口部など、墜落の危険がある箇所には、囲い、手すり、覆い等（総称して「囲い等」）を設けなければなりません。",
+      "citations": ["第519条第1項"],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": []
+    }
+  },
+  {
+    "language": "ja",
+    "question": "手すりの高さはどのくらい必要ですか？",
+    "source": "live",
+    "response": {
+      "outcome": "not_covered",
+      "language": "ja",
+      "text": "手元の条文（労働安全衛生規則のうち、明り掘削、墜落等、通路等、足場の条文）には、この質問の答えが見当たりません。",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": []
+    }
+  },
+  {
+    "language": "en",
+    "question": "How many times the intended load does it have to hold?",
+    "source": "eval trace",
+    "response": {
+      "outcome": "ask_user",
+      "language": "en",
+      "text": "Are you asking about the load capacity factor for scaffolds, fall protection, excavations, or ladders?",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "How many times the intended load does it have to hold?"
+        },
+        {
+          "role": "assistant",
+          "content": "Are you asking about the load capacity factor for scaffolds, fall protection, excavations, or ladders?"
+        }
+      ]
+    }
+  },
+  {
+    "language": "en",
+    "question": "I mean the rope of a suspension scaffold.",
+    "source": "eval trace",
+    "response": {
+      "outcome": "answered",
+      "language": "en",
+      "text": "The OSHA rule states that each suspension rope (including its hardware) on an adjustable suspension scaffold must be able to support at least 6 times the maximum intended load applied or transmitted to that rope【1926.451(a)(4)】.",
+      "citations": ["1926.451(a)(4)"],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "How many times the intended load does it have to hold?"
+        },
+        {
+          "role": "assistant",
+          "content": "Are you asking about the load capacity factor for scaffolds, fall protection, excavations, or ladders?"
+        },
+        {
+          "role": "user",
+          "content": "I mean the rope of a suspension scaffold."
+        },
+        {
+          "role": "assistant",
+          "content": "The OSHA rule states that each suspension rope (including its hardware) on an adjustable suspension scaffold must be able to support at least 6 times the maximum intended load applied or transmitted to that rope【1926.451(a)(4)】.\n(Sources: 1926.451(a)(4))"
+        }
+      ]
+    },
+    "after": "How many times the intended load does it have to hold?"
+  },
+  {
+    "language": "en",
+    "question": "Give me a checklist for setting up a portable ladder.",
+    "source": "eval trace",
+    "response": {
+      "outcome": "checklist",
+      "language": "en",
+      "text": "Portable Ladder Setup Checklist\n- Extend side rails at least 3 ft above the upper landing surface, or secure the top to a rigid support with a grasping device if extension isn’t possible. (1926.1053(b)(1))\n- Ensure the ladder top is secured to prevent slipping if the extension could cause deflection. (1926.1053(b)(1))\n- Verify the ladder can sustain at least four times the maximum intended load (or 3.3× for extra‑heavy‑duty type 1A metal/plastic ladders). (1926.1053(a)(1) (part 2))\n- If using multiple ladders, provide a platform or landing between them and offset the ladders. (1926.1053(a)(10))\n- Position the ladder so it does not tip the scaffold. (1926.451(e)(2))\n- Place the bottom rung no more than 24 inches above the scaffold supporting level. (1926.451(e)(2))\n- Use ladders specifically designed for the scaffold type. (1926.451(e)(2))\n- Check rung length (minimum 11½ in) and spacing (maximum 16¾ in). (1926.451(e)(2))",
+      "citations": [
+        "1926.1053(b)(1)",
+        "1926.1053(a)(1) (part 2)",
+        "1926.1053(a)(10)",
+        "1926.451(e)(2)"
+      ],
+      "problems": [],
+      "checklist": [
+        {
+          "text": "Extend side rails at least 3 ft above the upper landing surface, or secure the top to a rigid support with a grasping device if extension isn’t possible.",
+          "citation": "1926.1053(b)(1)"
+        },
+        {
+          "text": "Ensure the ladder top is secured to prevent slipping if the extension could cause deflection.",
+          "citation": "1926.1053(b)(1)"
+        },
+        {
+          "text": "Verify the ladder can sustain at least four times the maximum intended load (or 3.3× for extra‑heavy‑duty type 1A metal/plastic ladders).",
+          "citation": "1926.1053(a)(1) (part 2)"
+        },
+        {
+          "text": "If using multiple ladders, provide a platform or landing between them and offset the ladders.",
+          "citation": "1926.1053(a)(10)"
+        },
+        {
+          "text": "Position the ladder so it does not tip the scaffold.",
+          "citation": "1926.451(e)(2)"
+        },
+        {
+          "text": "Place the bottom rung no more than 24 inches above the scaffold supporting level.",
+          "citation": "1926.451(e)(2)"
+        },
+        {
+          "text": "Use ladders specifically designed for the scaffold type.",
+          "citation": "1926.451(e)(2)"
+        },
+        {
+          "text": "Check rung length (minimum 11½ in) and spacing (maximum 16¾ in).",
+          "citation": "1926.451(e)(2)"
+        }
+      ],
+      "retry_after_s": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "Give me a checklist for setting up a portable ladder."
+        },
+        {
+          "role": "assistant",
+          "content": "Portable Ladder Setup Checklist\n- Extend side rails at least 3 ft above the upper landing surface, or secure the top to a rigid support with a grasping device if extension isn’t possible. (1926.1053(b)(1))\n- Ensure the ladder top is secured to prevent slipping if the extension could cause deflection. (1926.1053(b)(1))\n- Verify the ladder can sustain at least four times the maximum intended load (or 3.3× for extra‑heavy‑duty type 1A metal/plastic ladders). (1926.1053(a)(1) (part 2))\n- If using multiple ladders, provide a platform or landing between them and offset the ladders. (1926.1053(a)(10))\n- Position the ladder so it does not tip the scaffold. (1926.451(e)(2))\n- Place the bottom rung no more than 24 inches above the scaffold supporting level. (1926.451(e)(2))\n- Use ladders specifically designed for the scaffold type. (1926.451(e)(2))\n- Check rung length (minimum 11½ in) and spacing (maximum 16¾ in). (1926.451(e)(2))\n(Sources: 1926.1053(b)(1), 1926.1053(a)(1) (part 2), 1926.1053(a)(10), 1926.451(e)(2))"
+        }
+      ]
+    }
+  },
+  {
+    "language": "en",
+    "question": "Make me a checklist for working in a trench.",
+    "source": "eval trace",
+    "response": {
+      "outcome": "checklist",
+      "language": "en",
+      "text": "Trench Work Safety Checklist\n- Ensure each employee is protected from cave‑ins by an adequate protective system unless the trench is less than 5 ft deep and a competent person finds no cave‑in risk. (1926.652(a)(1))\n- If using a support system, limit excavation to no more than 2 ft below the bottom of the support members unless the system is designed for the full trench depth. (1926.652(e)(2)(i))\n- Coordinate installation of the support system closely with trench excavation activities. (1926.652(e)(2)(ii))\n- When using a shield, excavation may not exceed 2 ft below the shield bottom unless the shield is designed for the full depth. (1926.652(g)(2))\n- Define the trench: width at bottom ≤ 15 ft and depth greater than width; recognize trench boxes/shields as protective equipment. (1926.650(b) (part 6))\n- Excavations entirely in stable rock are exempt from protective system requirements. (1926.652(a)(1)(i))\n- Excavations less than 5 ft deep require a competent person’s examination to confirm no cave‑in potential. (1926.652(a)(1)(ii))\n- Support systems must be designed to resist forces calculated for the full trench depth. (1926.652(e)(2))",
+      "citations": [
+        "1926.652(a)(1)",
+        "1926.652(e)(2)(i)",
+        "1926.652(e)(2)(ii)",
+        "1926.652(g)(2)",
+        "1926.650(b) (part 6)",
+        "1926.652(a)(1)(i)",
+        "1926.652(a)(1)(ii)",
+        "1926.652(e)(2)"
+      ],
+      "problems": [
+        "item 2 cites a section that the tools did not show: 1926.652(e)(2)(i)",
+        "item 3 cites a section that the tools did not show: 1926.652(e)(2)(ii)",
+        "item 6 cites a section that the tools did not show: 1926.652(a)(1)(i)",
+        "item 7 cites a section that the tools did not show: 1926.652(a)(1)(ii)"
+      ],
+      "checklist": [
+        {
+          "text": "Ensure each employee is protected from cave‑ins by an adequate protective system unless the trench is less than 5 ft deep and a competent person finds no cave‑in risk.",
+          "citation": "1926.652(a)(1)"
+        },
+        {
+          "text": "If using a support system, limit excavation to no more than 2 ft below the bottom of the support members unless the system is designed for the full trench depth.",
+          "citation": "1926.652(e)(2)(i)"
+        },
+        {
+          "text": "Coordinate installation of the support system closely with trench excavation activities.",
+          "citation": "1926.652(e)(2)(ii)"
+        },
+        {
+          "text": "When using a shield, excavation may not exceed 2 ft below the shield bottom unless the shield is designed for the full depth.",
+          "citation": "1926.652(g)(2)"
+        },
+        {
+          "text": "Define the trench: width at bottom ≤ 15 ft and depth greater than width; recognize trench boxes/shields as protective equipment.",
+          "citation": "1926.650(b) (part 6)"
+        },
+        {
+          "text": "Excavations entirely in stable rock are exempt from protective system requirements.",
+          "citation": "1926.652(a)(1)(i)"
+        },
+        {
+          "text": "Excavations less than 5 ft deep require a competent person’s examination to confirm no cave‑in potential.",
+          "citation": "1926.652(a)(1)(ii)"
+        },
+        {
+          "text": "Support systems must be designed to resist forces calculated for the full trench depth.",
+          "citation": "1926.652(e)(2)"
+        }
+      ],
+      "retry_after_s": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "Make me a checklist for working in a trench."
+        },
+        {
+          "role": "assistant",
+          "content": "Trench Work Safety Checklist\n- Ensure each employee is protected from cave‑ins by an adequate protective system unless the trench is less than 5 ft deep and a competent person finds no cave‑in risk. (1926.652(a)(1))\n- If using a support system, limit excavation to no more than 2 ft below the bottom of the support members unless the system is designed for the full trench depth. (1926.652(e)(2)(i))\n- Coordinate installation of the support system closely with trench excavation activities. (1926.652(e)(2)(ii))\n- When using a shield, excavation may not exceed 2 ft below the shield bottom unless the shield is designed for the full depth. (1926.652(g)(2))\n- Define the trench: width at bottom ≤ 15 ft and depth greater than width; recognize trench boxes/shields as protective equipment. (1926.650(b) (part 6))\n- Excavations entirely in stable rock are exempt from protective system requirements. (1926.652(a)(1)(i))\n- Excavations less than 5 ft deep require a competent person’s examination to confirm no cave‑in potential. (1926.652(a)(1)(ii))\n- Support systems must be designed to resist forces calculated for the full trench depth. (1926.652(e)(2))\n(Sources: 1926.652(a)(1), 1926.652(e)(2)(i), 1926.652(e)(2)(ii), 1926.652(g)(2), 1926.650(b) (part 6), 1926.652(a)(1)(i), 1926.652(a)(1)(ii), 1926.652(e)(2))"
+        }
+      ]
+    }
+  },
+  {
+    "language": "en",
+    "question": "Simulated: what does the chat show when the free model is busy?",
+    "source": "simulated",
+    "response": {
+      "outcome": "rate_limited",
+      "language": "en",
+      "text": "rate limited (simulated)",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": 20,
+      "history": []
+    }
+  },
+  {
+    "language": "es",
+    "question": "Simulado: ¿qué muestra el chat cuando el modelo gratuito está ocupado?",
+    "source": "simulated",
+    "response": {
+      "outcome": "rate_limited",
+      "language": "es",
+      "text": "límite de uso (simulado)",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": 20,
+      "history": []
+    }
+  },
+  {
+    "language": "ja",
+    "question": "シミュレーション：無料モデルが混み合っているとき、チャットはどう表示しますか？",
+    "source": "simulated",
+    "response": {
+      "outcome": "rate_limited",
+      "language": "ja",
+      "text": "レート制限（シミュレーション）",
+      "citations": [],
+      "problems": [],
+      "checklist": [],
+      "retry_after_s": 20,
+      "history": []
+    }
+  }
+]

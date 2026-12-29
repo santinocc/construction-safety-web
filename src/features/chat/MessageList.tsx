@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { ReplyView } from './ReplyView'
 import type { ChatMessage } from './state'
 import type { Strings } from './strings'
@@ -7,16 +7,20 @@ interface Props {
   messages: readonly ChatMessage[]
   waiting: boolean
   text: Strings
+  // Shown after the messages, inside the same scrolling area (the suggested questions).
+  children?: ReactNode
 }
 
-export function MessageList({ messages, waiting, text }: Props) {
+export function MessageList({ messages, waiting, text, children }: Props) {
   const area = useRef<HTMLDivElement>(null)
 
-  // Keep the newest message in view.
+  // Show the newest message from its first line, so that a long answer is read from the top.
   useEffect(() => {
     const element = area.current
-    if (element) element.scrollTop = element.scrollHeight
-  }, [messages, waiting])
+    if (!element) return
+    const newest = element.querySelector<HTMLElement>('.message-list > li:last-child')
+    element.scrollTop = newest ? newest.offsetTop - 8 : 0
+  }, [messages])
 
   return (
     <div className="messages" ref={area}>
@@ -49,6 +53,7 @@ export function MessageList({ messages, waiting, text }: Props) {
       <p className="thinking" role="status">
         {waiting ? text.thinking : ''}
       </p>
+      {children}
     </div>
   )
 }

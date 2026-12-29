@@ -49,27 +49,27 @@ export function ChatScreen({ source, recordings }: Props) {
         {recordings && <p className="banner">{text.replayBanner}</p>}
       </header>
 
-      <MessageList messages={state.messages} waiting={state.waiting} text={text} />
-
-      {suggestions.length > 0 && (
-        <div className="suggestions">
-          <p>{text.suggestions}</p>
-          <ul>
-            {suggestions.map((question) => (
-              <li key={question}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    send(question)
-                  }}
-                >
-                  {question}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <MessageList messages={state.messages} waiting={state.waiting} text={text}>
+        {suggestions.length > 0 && (
+          <div className="suggestions">
+            <p>{text.suggestions}</p>
+            <ul>
+              {suggestions.map((question) => (
+                <li key={question}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      send(question)
+                    }}
+                  >
+                    {question}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </MessageList>
 
       <Composer text={text} waiting={state.waiting} onSend={send} />
     </div>

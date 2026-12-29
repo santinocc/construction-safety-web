@@ -15,7 +15,13 @@ export interface Recording {
   question: string
   response: AskResponse
   after?: string
+  // Where the reply comes from (see scripts/record.mjs). A simulated one is also said so in
+  // its question, so that nobody takes it for a real answer.
+  source?: RecordingSource
 }
+
+export const RECORDING_SOURCES = ['live', 'eval trace', 'simulated'] as const
+export type RecordingSource = (typeof RECORDING_SOURCES)[number]
 
 // "How high?" and " how   high? " are the same question.
 export function normalize(question: string): string {
