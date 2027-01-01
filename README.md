@@ -13,6 +13,12 @@ This is a learning project and my first one with React and TypeScript. The point
 - **Replay (the website).** GitHub Pages cannot run the assistant, and I did not want to host a server or keep a model key online. So the website plays back 13 recorded answers, and a banner says so. Only the suggested questions have an answer.
 - **Live (on your computer).** The same screen asks the real assistant through a small web API (`csrag serve`, in the RAG repo) and you can ask anything. It needs the RAG repo running and its own free Groq key.
 
+### A live session, with questions I typed
+
+![Three questions typed by me, in English, Spanish and Japanese, answered by the running assistant](docs/live-session.gif)
+
+This is the live mode, not a replay: I typed three questions that are not in the suggested list, and the running assistant answered them (the chat waits for each answer; the GIF shortens the waiting). The Spanish and Japanese answers cite the right rules. The English one does not: asked how far excavated soil must be kept from a trench edge, it cites a real section (Appendix C to Subpart P) but not the rule that answers the question, which is at least 2 feet from the edge in 1926.651(j)(2). That section is in the database, so this is a retrieval miss. The assistant's checks verify that a citation exists and was retrieved, not that it is the right one. I also asked a fourth question (whether a crew can wear sandals) but the answer did not come back before I switched language, so it is not in the GIF.
+
 Where the 13 recordings come from (`scripts/record.mjs` makes the file; no answer is written by hand):
 
 | Source     | Count | What                                                                                                                   |
